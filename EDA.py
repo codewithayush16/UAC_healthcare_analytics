@@ -23,3 +23,32 @@ df["Date"] = pd.to_datetime(df["Date"])
 
 print("\nStart Date:", df["Date"].min())
 print("End Date:", df["Date"].max())
+
+#visualization
+
+import matplotlib.pyplot as plt
+
+# CBP and HHS care trends
+plt.figure(figsize=(12, 6))
+
+plt.plot(
+    df["Date"],
+    df["Children in CBP custody"],
+    label="CBP Custody"
+)
+
+plt.plot(
+    df["Date"],
+    df["Children in HHS Care"],
+    label="HHS Care"
+)
+
+plt.title("CBP Custody vs HHS Care Over Time")
+plt.xlabel("Date")
+plt.ylabel("Number of Children")
+plt.legend()
+plt.grid(True)
+
+plt.tight_layout()
+plt.show()
+
